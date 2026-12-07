@@ -1,0 +1,21 @@
+apply plugin: 'com.android.application'
+apply plugin: 'org.jetbrains.kotlin.plugin.compose'
+android {
+ namespace 'cn.study.offline'
+ compileSdk { version = release(37) { minorApiLevel = 2 } }
+ buildToolsVersion = '37.0.0'
+ defaultConfig { applicationId 'io.github.aitopia_shao.dailystudy'; minSdk 33; targetSdk 37; versionCode 1; versionName '2.1.1-public' }
+ buildFeatures { compose = true }
+ compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+ packaging { resources.excludes += ['/META-INF/{AL2.0,LGPL2.1}', '/META-INF/INDEX.LIST'] }
+ buildTypes { release { minifyEnabled = false; shrinkResources = false } }
+ dependenciesInfo { includeInApk = false; includeInBundle = false }
+}
+dependencies {
+ implementation 'top.yukonga.miuix.kmp:miuix-glass:0.9.5-rc05'
+ implementation 'top.yukonga.miuix.kmp:miuix-blur:0.9.5-rc05'
+ implementation 'top.yukonga.miuix.kmp:miuix-ui:0.9.5-rc05'
+ implementation 'androidx.activity:activity-compose:1.13.0'
+ implementation 'org.jetbrains.compose.foundation:foundation:1.13.0'
+ implementation 'org.jetbrains.compose.ui:ui:1.13.0'
+}
